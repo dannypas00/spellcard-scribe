@@ -79,16 +79,26 @@ export const useSpellsStore = defineStore(
       download(png, fileName);
     }
 
+    function removeCard(index: string) {
+      delete loadedSpells.value[index];
+    }
+
+    function removeAllCards() {
+      loadedSpells.value = {};
+    }
+
     return {
       allSpells,
       loadedSpells,
       loadSpell,
       downloadCard,
+      removeCard,
+      removeAllCards,
     };
   },
-  // {
-  //   persist: {
-  //     storage: localStorage,
-  //   },
-  // },
+  {
+    persist: {
+      storage: localStorage,
+    },
+  },
 );

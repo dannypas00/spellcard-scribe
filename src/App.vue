@@ -1,26 +1,44 @@
 <template>
   <div class="container mx-auto my-24">
-    <div class="flex w-full justify-between">
-      <form @submit.prevent="searchSpell" class="mb-8">
-        <Input placeholder="Search for spell" class="w-xs mr-1" v-model="spellQuery" />
-        <Button submit variant="default">Search</Button>
-      </form>
+    <div class="mb-6 flex w-full items-center justify-between">
+      <Multiselect
+        :options="store.allSpells"
+        track-by="index"
+        label="name"
+        multiple
+        class="max-w-sm"
+        @select="searchSpell"
+      />
 
-      <div @click="downloadAllSpells">
-        <Button
-          v-if="Object.values(loadedSpells).length > 0"
-          class="cursor-pointer"
-          title="Download card as PNG"
-        >
-          <DownloadIcon />
-          Download all cards
-        </Button>
+      <div class="flex gap-1">
+        <div @click="store.removeAllCards">
+          <Button
+            v-if="Object.values(store.loadedSpells).length > 0"
+            variant="destructive"
+            class="cursor-pointer"
+            title="Download card as PNG"
+          >
+            <TrashIcon />
+            Remove all cards
+          </Button>
+        </div>
+
+        <div @click="downloadAllCards">
+          <Button
+            v-if="Object.values(store.loadedSpells).length > 0"
+            class="cursor-pointer"
+            title="Download card as PNG"
+          >
+            <DownloadIcon />
+            Download all cards
+          </Button>
+        </div>
       </div>
     </div>
 
     <div class="grid grid-cols-4 gap-4">
       <SpellCard
-        v-for="spell in loadedSpells"
+        v-for="spell in store.loadedSpells"
         :ref="`cards-${spell.index}`"
         :key="spell.index"
         :spell
@@ -32,27 +50,26 @@
 </template>
 
 <script setup lang="ts">
-import { ref, useTemplateRef } from 'vue';
+import { ref, watch, type Ref } from 'vue';
 import SpellCard from './components/SpellCard.vue';
 import Button from './components/ui/button/Button.vue';
 import Input from './components/ui/input/Input.vue';
 import { useSpellsStore } from './stores/spells';
 import { Toaster } from './components/ui/sonner';
-import { DownloadIcon } from 'lucide-vue-next';
+import { DownloadIcon, TrashIcon } from 'lucide-vue-next';
 import { toast } from 'vue-sonner';
+import Multiselect from 'vue-multiselect';
+import type { IndexSpell } from './types/Spell';
 
-const { loadedSpells, loadSpell, downloadCard } = useSpellsStore();
+const store = useSpellsStore();
 
-const spellQuery = ref('fire-bolt');
-
-async function searchSpell() {
-  await loadSpell(spellQuery.value);
+async function searchSpell(spell: IndexSpell) {
+  await store.loadSpell(spell.index);
 }
 
-function downloadAllSpells() {
-  console.log('Downloading all spells');
-  Object.keys(loadedSpells).forEach((key) => {
-    downloadCard(key, false);
+function downloadAllCards() {
+  Object.keys(store.loadedSpells).forEach((key) => {
+    store.downloadCard(key, false);
   });
 
   toast.success('Finished downloading all cards');

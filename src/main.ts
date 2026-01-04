@@ -7,6 +7,7 @@ import router from './router';
 
 import './main.css';
 import 'vue-sonner/style.css';
+import 'vue-multiselect/dist/vue-multiselect.min.css';
 
 const app = createApp(App);
 
