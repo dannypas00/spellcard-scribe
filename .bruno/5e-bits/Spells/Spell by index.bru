@@ -1,0 +1,20 @@
+meta {
+  name: Spell by index
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/2014/spells/:index
+  body: none
+  auth: inherit
+}
+
+params:path {
+  index: burning-hands
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

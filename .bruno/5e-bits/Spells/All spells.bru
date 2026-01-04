@@ -1,0 +1,15 @@
+meta {
+  name: All spells
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/2014/spells
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
