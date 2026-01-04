@@ -3,6 +3,8 @@ import { useFetch } from '@vueuse/core';
 import type { IndexSpell, Spell } from '@/types/Spell';
 import { onMounted, ref, type Ref, type ShallowRef } from 'vue';
 import { toast } from 'vue-sonner';
+import { toPng } from 'html-to-image';
+import download from 'downloadjs';
 
 const apiBaseUrl = 'https://www.dnd5eapi.co/api/2014';
 
@@ -55,7 +57,6 @@ export const useSpellsStore = defineStore(
         return 'Something went wrong loading the spell! See console for error';
       }
 
-      console.log(spellResponse.data.value);
       const spell = spellResponse.data.value as Spell;
 
       loadedSpells.value[index] = spell;
@@ -63,10 +64,26 @@ export const useSpellsStore = defineStore(
       toast.success(`Spell ${spell.name} loaded!`);
     }
 
+    async function downloadCard(index: string, showToast: boolean = true) {
+      const element = document.getElementById(`spell-card-${index}`);
+      if (!element) {
+        toast.error(`Failed to find card element for "${index}"`);
+        return;
+      }
+
+      const png = await toPng(element);
+      const fileName = `spellcard-${index}.png`;
+
+      if (showToast) toast.info(`Downloading spell "${fileName}"`);
+
+      download(png, fileName);
+    }
+
     return {
       allSpells,
       loadedSpells,
       loadSpell,
+      downloadCard,
     };
   },
   // {
