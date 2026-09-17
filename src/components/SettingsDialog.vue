@@ -1,0 +1,69 @@
+<template>
+  <Dialog>
+    <DialogTrigger>
+      <Button variant="outline" class="cursor-pointer">
+        <SettingsIcon />
+      </Button>
+    </DialogTrigger>
+
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Change settings</DialogTitle>
+        <DialogDescription>
+          Change how the spell cards are exported to PDF and printed
+        </DialogDescription>
+      </DialogHeader>
+
+      <div class="flex flex-col gap-4 *:cursor-pointer">
+        <Label>
+          <Switch v-model="settings.cardRounding" />
+          <span>
+            Round card corners
+            <br />
+            <span class="text-primary/70">Looks better but difficult to cut out</span>
+          </span>
+        </Label>
+
+        <Label>
+          <Switch v-model="settings.contentRounding" />
+          <span>
+            Card content rounding
+            <br />
+            <span class="text-primary/70">
+              Recommended if you're rounding corners with a corner punch or card rounding setting
+            </span>
+          </span>
+        </Label>
+
+        <Label>
+          <Switch v-model="settings.cropLines" />
+          <span>
+            Add crop lines to PDF
+            <br />
+            <span class="text-primary/70">
+              This makes cutting on a cutting machine much easier
+            </span>
+          </span>
+        </Label>
+      </div>
+    </DialogContent>
+  </Dialog>
+</template>
+
+<script setup lang="ts">
+import { SettingsIcon } from '@lucide/vue';
+import { Button } from './ui/button/index.ts';
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogHeader,
+  DialogDescription,
+} from './ui/dialog/index.ts';
+import { useSettingsStore } from '@/stores/settings';
+import { Switch } from './ui/switch';
+import { Label } from './ui/label';
+
+const settings = useSettingsStore();
+</script>

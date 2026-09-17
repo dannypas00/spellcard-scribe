@@ -11,6 +11,8 @@
       />
 
       <div class="flex gap-1">
+        <SettingsDialog />
+
         <FileUploadDialog />
 
         <div @click="store.removeAllCards">
@@ -63,6 +65,7 @@ import type { IndexSpell } from './types/Spell';
 import FileUploadDialog from './components/FileUploadDialog.vue';
 import { createPdf } from '@/utils/pdfgenerator';
 import { useSettingsStore } from './stores/settings';
+import SettingsDialog from './components/SettingsDialog.vue';
 
 const store = useSpellsStore();
 const settings = useSettingsStore();
