@@ -3,7 +3,7 @@ import { useFetch } from '@vueuse/core';
 import type { IndexSpell, Spell } from '@/types/Spell';
 import { onMounted, ref, type Ref } from 'vue';
 import { toast } from 'vue-sonner';
-import { toPng } from 'html-to-image';
+import { toPng, toSvg } from 'html-to-image';
 import download from 'downloadjs';
 import type { SpellCardData } from '@/components/SpellCard.vue';
 import _ from 'lodash';
@@ -87,14 +87,31 @@ export const useSpellsStore = defineStore(
       toast.success(`Spell ${spell.name} loaded!`);
     }
 
-    async function downloadCard(index: string, showToast: boolean = true) {
+    async function getPng(index: string): Promise<string | null> {
       const element = document.getElementById(`spell-card-${index}`);
       if (!element) {
+        return null;
+      }
+
+      return await toPng(element, { pixelRatio: 5 });
+    }
+
+    async function getSvg(index: string): Promise<string | null> {
+      const element = document.getElementById(`spell-card-${index}`);
+      if (!element) {
+        return null;
+      }
+
+      return await toSvg(element);
+    }
+
+    async function downloadCard(index: string, showToast: boolean = true) {
+      const png = await getPng(index);
+      if (!png) {
         toast.error(`Failed to find card element for "${index}"`);
         return;
       }
 
-      const png = await toPng(element);
       const fileName = `spellcard-${index}.png`;
 
       if (showToast) toast.info(`Downloading spell "${fileName}"`);
@@ -128,6 +145,8 @@ export const useSpellsStore = defineStore(
       allSpells,
       loadedSpells,
       loadSpell,
+      getPng,
+      getSvg,
       downloadCard,
       removeCard,
       removeAllCards,

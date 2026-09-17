@@ -29,10 +29,10 @@
           <Button
             v-if="Object.values(store.loadedSpells).length > 0"
             class="cursor-pointer"
-            title="Download card as PNG"
+            title="Download cards as PDF"
           >
             <DownloadIcon />
-            Download all cards
+            Print all cards
           </Button>
         </div>
       </div>
@@ -44,6 +44,7 @@
         :ref="`cards-${spell.index}`"
         :key="spell.index"
         :spell
+        :rounded
       />
     </div>
   </div>
@@ -61,17 +62,29 @@ import { toast } from 'vue-sonner';
 import Multiselect from 'vue-multiselect';
 import type { IndexSpell } from './types/Spell';
 import FileUploadDialog from './components/FileUploadDialog.vue';
+import { createPdf } from '@/utils/pdfgenerator';
+import { ref } from 'vue';
 
 const store = useSpellsStore();
+const rounded = ref(false);
 
 async function searchSpell(spell: IndexSpell) {
   await store.loadSpell(spell.index);
 }
 
-function downloadAllCards() {
-  Object.keys(store.loadedSpells).forEach((key) => {
-    store.downloadCard(key, false);
-  });
+async function downloadAllCards() {
+  const cards: string[] = [];
+
+  for (const key in store.loadedSpells) {
+    const card = await store.getPng(key);
+    if (card) {
+      console.log(card);
+
+      cards.push(card);
+    }
+  }
+
+  createPdf(cards);
 
   toast.success('Finished downloading all cards');
 }

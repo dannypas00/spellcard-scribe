@@ -1,11 +1,13 @@
 <template>
   <div class="relative">
     <div
-      class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 rounded-xl bg-blue-700 p-3"
+      class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 bg-blue-700 p-3"
+      :class="{ 'rounded-xl': rounded }"
       :id="`spell-card-${props.spell.index}`"
     >
       <span
         class="w-full rounded-t-lg rounded-b-xs bg-white text-center text-xl font-black text-blue-700"
+        :class="rounded ? 'rounded-t-lg' : 'rounded-t-xs'"
       >
         {{ spell.name }}
       </span>
@@ -49,12 +51,15 @@
       </span>
 
       <p
-        class="flex grow flex-col gap-2 overflow-hidden rounded-t-xs rounded-b-lg bg-white p-2 text-xs"
+        class="flex grow flex-col gap-2 overflow-hidden rounded-t-xs bg-white p-2 text-xs"
+        :class="rounded ? 'rounded-b-lg' : 'rounded-b-xs'"
       >
         <template v-for="line in spell.description" :key="line">{{ line }}<br /></template>
       </p>
 
-      <span class="-mt-6 p-1 text-white">{{ spell.class_list }}</span>
+      <span class="-mt-6 -mb-2 p-1 text-lg text-white">
+        <span class="text-lg">{{ spell.class_list }}</span>
+      </span>
     </div>
 
     <div
@@ -95,6 +100,7 @@ export type SpellCardData = {
 
 const props = defineProps<{
   spell: SpellCardData;
+  rounded: boolean;
 }>();
 
 const store = useSpellsStore();
