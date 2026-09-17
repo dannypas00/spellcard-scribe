@@ -52,16 +52,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, type Ref } from 'vue';
 import SpellCard from './components/SpellCard.vue';
 import Button from './components/ui/button/Button.vue';
-import Input from './components/ui/input/Input.vue';
 import { useSpellsStore } from './stores/spells';
 import { Toaster } from './components/ui/sonner';
 import { DownloadIcon, TrashIcon } from 'lucide-vue-next';
 import { toast } from 'vue-sonner';
 import Multiselect from 'vue-multiselect';
-import type { IndexSpell, Spell } from './types/Spell';
+import type { IndexSpell } from './types/Spell';
 import FileUploadDialog from './components/FileUploadDialog.vue';
 
 const store = useSpellsStore();

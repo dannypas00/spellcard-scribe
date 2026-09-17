@@ -31,5 +31,10 @@ export default defineConfigWithVueTs(
     files: ['src/**/__tests__/*'],
   },
 
+  {
+    name: 'vue/multi-word-component-names',
+    ignores: ['src/components/ui']
+  },
+
   skipFormatting,
 )
