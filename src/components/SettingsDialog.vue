@@ -45,6 +45,18 @@
             </span>
           </span>
         </Label>
+
+        <Multiselect :options="CardColorOptions" v-model="settings.cardColor">
+          <template #option="{ option }">
+            <div class="inline-block h-3 w-4.5 rounded-xs" :class="colorClass(option).bg" />
+            {{ CardColor[option] }}
+          </template>
+
+          <template #singleLabel="{ option }">
+            <div class="inline-block h-3 w-4.5 rounded-xs" :class="colorClass(option).bg" />
+            {{ CardColor[option] }}
+          </template>
+        </Multiselect>
       </div>
     </DialogContent>
   </Dialog>
@@ -64,6 +76,8 @@ import {
 import { useSettingsStore } from '@/stores/settings';
 import { Switch } from './ui/switch';
 import { Label } from './ui/label';
+import Multiselect from 'vue-multiselect';
+import { CardColor, CardColorOptions, colorClass } from '@/utils/colors';
 
 const settings = useSettingsStore();
 </script>

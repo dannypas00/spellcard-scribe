@@ -1,13 +1,13 @@
 <template>
   <div class="relative">
     <div
-      class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 bg-blue-700 p-3"
-      :class="{ 'rounded-xl': settings.cardRounding }"
+      class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 p-3"
+      :class="[{ 'rounded-xl': settings.cardRounding }, color.bg]"
       :id="`spell-card-${props.spell.index}`"
     >
       <span
-        class="w-full rounded-t-lg rounded-b-xs bg-white text-center text-xl font-black text-blue-700"
-        :class="settings.contentRounding ? 'rounded-t-lg' : 'rounded-t-xs'"
+        class="w-full rounded-t-lg rounded-b-xs bg-white text-center text-xl font-black"
+        :class="[settings.contentRounding ? 'rounded-t-lg' : 'rounded-t-xs', color.title]"
       >
         {{ spell.name }}
       </span>
@@ -20,19 +20,19 @@
         class="grid grid-cols-2 grid-rows-2 gap-1 *:rounded-xs *:bg-white *:px-0.5 *:py-1 *:pt-1 *:text-center *:leading-4 *:text-nowrap"
       >
         <p>
-          <span class="font-bold tracking-wide text-blue-500">CASTING TIME</span>
+          <span class="font-bold tracking-wide" :class="color.text">CASTING TIME</span>
           <br />
           <span class="text-xs font-semibold">{{ spell.casting_time }}</span>
         </p>
 
         <p>
-          <span class="font-bold tracking-wide text-blue-500">RANGE</span>
+          <span class="font-bold tracking-wide" :class="color.text">RANGE</span>
           <br />
           <span class="text-xs font-semibold">{{ spell.range }}</span>
         </p>
 
         <p>
-          <span class="font-bold tracking-wide text-blue-500">COMPONENTS</span>
+          <span class="font-bold tracking-wide" :class="color.text">COMPONENTS</span>
           <br />
           <span class="text-xs font-semibold">
             {{ spell.components }}
@@ -40,7 +40,7 @@
         </p>
 
         <p>
-          <span class="font-bold tracking-wide text-blue-500">DURATION</span>
+          <span class="font-bold tracking-wide" :class="color.text">DURATION</span>
           <br />
           <span class="text-xs font-semibold">{{ spell.duration }}</span>
         </p>
@@ -57,8 +57,8 @@
         <template v-for="line in spell.description" :key="line">{{ line }}<br /></template>
       </p>
 
-      <span class="-mt-6 -mb-2 p-1 text-lg text-white">
-        <span class="text-lg">{{ spell.class_list }}</span>
+      <span class="text-md -mt-6 -mb-2 p-1 text-white">
+        {{ spell.class_list }}
       </span>
     </div>
 
@@ -84,6 +84,8 @@ import Button from './ui/button/Button.vue';
 import { DownloadIcon, TrashIcon } from 'lucide-vue-next';
 import { useSpellsStore } from '@/stores/spells';
 import { useSettingsStore } from '@/stores/settings';
+import { computed } from 'vue';
+import { colorClass } from '@/utils/colors';
 
 export type SpellCardData = {
   index: string;
@@ -105,4 +107,6 @@ const props = defineProps<{
 
 const store = useSpellsStore();
 const settings = useSettingsStore();
+
+const color = computed(() => colorClass(settings.cardColor));
 </script>

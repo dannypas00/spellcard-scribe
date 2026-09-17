@@ -59,7 +59,16 @@ export const useSpellsStore = defineStore(
           }
 
           const spell = rowToSpellData(results.data as string[]);
-          allSpells.value[spell.index] = spell;
+
+          if (allSpells.value[spell.index] === undefined) {
+            allSpells.value[spell.index] = spell;
+            return;
+          }
+
+          let existing = (allSpells.value[spell.index]!.class_list ?? '').split(', ');
+          existing.push(spell.class_list);
+
+          allSpells.value[spell.index]!.class_list = existing.sort().join(', ');
         },
       });
     }

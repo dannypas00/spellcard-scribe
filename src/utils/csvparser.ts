@@ -25,6 +25,6 @@ export function rowToSpellData(row: Array<string>): SpellCardData {
     range: range as string,
     components: components as string,
     duration: duration as string,
-    class_list: class_list as string,
+    class_list: class_list?.replace(/\s*\(.*?\)/g, '') as string,
   };
 }
