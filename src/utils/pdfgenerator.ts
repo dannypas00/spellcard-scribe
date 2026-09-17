@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import { PDFDocument, PageSizes, PrintScaling, rgb } from 'pdf-lib';
+import { PDFDocument, PDFPage, PageSizes, PrintScaling, rgb } from 'pdf-lib';
 import download from 'downloadjs';
 
 export async function createPdf(cardImages: string[], cropLines: boolean) {
@@ -25,7 +25,7 @@ async function createImagesPage(pdfDoc: PDFDocument, cardImages: string[], cropL
   const pxPerMm = page.getWidth() / a4Width;
   const cardWidth = pxPerMm * cardWidthMm;
   const cardHeight = pxPerMm * cardHeightMm;
-  const gap = 0.2 * pxPerMm;
+  const gap = 0;
 
   let artBox = page.getArtBox();
   const artBoxWidth = cardWidth * 3 + gap * 2;
@@ -37,6 +37,10 @@ async function createImagesPage(pdfDoc: PDFDocument, cardImages: string[], cropL
     artBoxHeight,
   );
   artBox = page.getArtBox();
+
+  if (cropLines) {
+    drawCropLines(page, cardWidth, cardHeight, gap);
+  }
 
   let i = 0;
 
@@ -59,56 +63,33 @@ async function createImagesPage(pdfDoc: PDFDocument, cardImages: string[], cropL
       i++;
     }
   }
+}
 
-  if (!cropLines) {
-    return;
-  }
-
+function drawCropLines(page: PDFPage, cardWidth: number, cardHeight: number, gap: number) {
+  const artBox = page.getArtBox();
   const mediaBox = page.getMediaBox();
   const bottomEnd = mediaBox.y;
   const topEnd = mediaBox.y + mediaBox.height;
   const leftEnd = mediaBox.x;
   const rightEnd = mediaBox.x + mediaBox.width;
 
-  // Top & bottom lines
-  for (let x = 0; x < 4; x++) {
-    const xPos = artBox.x + (cardWidth + gap) * x;
-    // Bottom
+  for (let i = 0; i < 4; i++) {
+    const xPos = artBox.x + (cardWidth + gap) * i;
     page.drawLine({
-      start: { x: xPos, y: artBox.y },
+      start: { x: xPos, y: topEnd },
       end: { x: xPos, y: bottomEnd },
       thickness: 1,
       color: rgb(0, 0, 0),
       opacity: 1,
     });
-    // Top
-    page.drawLine({
-      start: { x: xPos, y: artBox.y + artBox.height },
-      end: { x: xPos, y: topEnd },
-      thickness: 1,
-      color: rgb(0, 0, 0),
-      opacity: 1,
-    });
-  }
 
-  // Left & right lines
-  for (let y = 0; y < 4; y++) {
-    const yPos = artBox.y + (cardHeight + gap) * y;
-    // Left
+    const yPos = artBox.y + (cardHeight + gap) * i;
     page.drawLine({
-      start: { x: artBox.x, y: yPos },
-      end: { x: leftEnd, y: yPos },
-      thickness: 1,
-      color: rgb(0, 0, 0),
-      opacity: 1,
-    });
-    // Right
-    page.drawLine({
-      start: { x: artBox.x + artBox.width, y: yPos },
+      start: { x: leftEnd, y: yPos },
       end: { x: rightEnd, y: yPos },
       thickness: 1,
       color: rgb(0, 0, 0),
-      opacity: 0.5,
+      opacity: 1,
     });
   }
 }

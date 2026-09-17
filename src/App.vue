@@ -2,12 +2,12 @@
   <div class="container mx-auto my-24">
     <div class="mb-6 flex w-full items-center justify-between">
       <Multiselect
-        :options="store.allSpells"
+        :options="Object.values(store.allSpells)"
         track-by="index"
         label="name"
         multiple
         class="max-w-sm"
-        @select="searchSpell"
+        @select="store.selectSpell"
       />
 
       <div class="flex gap-1">
@@ -23,7 +23,7 @@
             title="Download card as PNG"
           >
             <TrashIcon />
-            Remove all cards
+            Clear selection
           </Button>
         </div>
 
@@ -33,8 +33,8 @@
             class="cursor-pointer"
             title="Download cards as PDF"
           >
-            <DownloadIcon />
-            Print all cards
+            <PrinterIcon />
+            Download printable PDF
           </Button>
         </div>
       </div>
@@ -58,21 +58,16 @@ import SpellCard from './components/SpellCard.vue';
 import Button from './components/ui/button/Button.vue';
 import { useSpellsStore } from './stores/spells';
 import { Toaster } from './components/ui/sonner';
-import { DownloadIcon, TrashIcon } from 'lucide-vue-next';
 import { toast } from 'vue-sonner';
 import Multiselect from 'vue-multiselect';
-import type { IndexSpell } from './types/Spell';
 import FileUploadDialog from './components/FileUploadDialog.vue';
 import { createPdf } from '@/utils/pdfgenerator';
 import { useSettingsStore } from './stores/settings';
 import SettingsDialog from './components/SettingsDialog.vue';
+import { PrinterIcon, TrashIcon } from '@lucide/vue';
 
 const store = useSpellsStore();
 const settings = useSettingsStore();
-
-async function searchSpell(spell: IndexSpell) {
-  await store.loadSpell(spell.index);
-}
 
 async function downloadAllCards() {
   const cards: string[] = [];
@@ -80,14 +75,12 @@ async function downloadAllCards() {
   for (const key in store.loadedSpells) {
     const card = await store.getPng(key);
     if (card) {
-      console.log(card);
-
       cards.push(card);
     }
   }
 
   createPdf(cards, settings.cropLines);
 
-  toast.success('Finished downloading all cards');
+  toast.success('Finished downloading printable PDF');
 }
 </script>

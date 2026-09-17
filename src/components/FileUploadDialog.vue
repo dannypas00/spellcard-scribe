@@ -1,9 +1,7 @@
 <template>
   <Dialog v-model:open="dialogOpen">
     <DialogTrigger>
-      <Button variant="outline" class="cursor-pointer">
-        <UploadIcon />Import from hardcodex.ru CSV
-      </Button>
+      <Button variant="outline" class="cursor-pointer"> <UploadIcon />Import from CSV </Button>
     </DialogTrigger>
 
     <DialogContent
@@ -15,6 +13,11 @@
       @interact-outside.prevent
       @pointer-down-outside.prevent
     >
+      <DialogHeader>
+        <DialogTitle>Spellbook upload in progress</DialogTitle>
+        <DialogDescription>Your CSV files are being processed</DialogDescription>
+      </DialogHeader>
+
       <div class="flex w-full flex-col items-center justify-center gap-4">
         <LoaderCircleIcon class="text-primary/70 size-16 animate-spin" />
         Importing CSV files, please wait...
@@ -26,10 +29,11 @@
         <DialogTitle>Upload a spellbook CSV</DialogTitle>
         <DialogDescription>
           Upload a CSV without headers in the format
-          <code
-            >level, name, spell_type, action, range, components, duration, description, class</code
-          >. These can be exported from <a href="https://hardcodex.ru">hardcodex.ru</a> under
-          download > spellbook csv.
+          <code>
+            level, name, spell_type, action, range, components, duration, description, class.
+          </code>
+          These can be exported from <a href="https://hardcodex.ru">hardcodex.ru</a> under download
+          > spellbook csv.
         </DialogDescription>
       </DialogHeader>
 
@@ -87,7 +91,7 @@ import { useSpellsStore } from '@/stores/spells';
 
 const store = useSpellsStore();
 const dropzoneRef = useTemplateRef('dropzone');
-const clearExisting = ref(true);
+const clearExisting = ref(false);
 const loading = ref(false);
 const dialogOpen = ref(false);
 
@@ -96,7 +100,11 @@ const { files: dropzoneFiles, isOverDropZone } = useDropZone(dropzoneRef, {
   dataTypes: ['text/csv'],
 });
 
-const { files: dialogFiles, open: openDialog } = useFileDialog({
+const {
+  files: dialogFiles,
+  open: openDialog,
+  reset: resetDialog,
+} = useFileDialog({
   accept: 'text/csv',
   directory: false,
   multiple: true,
@@ -108,6 +116,7 @@ const files: ComputedRef<File[]> = computed(() => {
 
 async function submit() {
   if (clearExisting.value) {
+    store.allSpells = {};
     store.removeAllCards();
   }
 
@@ -123,5 +132,10 @@ async function submit() {
   loading.value = false;
 
   dialogOpen.value = false;
+
+  // Reset modal state
+  resetDialog();
+  dropzoneFiles.value = [];
+  clearExisting.value = false;
 }
 </script>
