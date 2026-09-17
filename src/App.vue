@@ -11,6 +11,8 @@
       />
 
       <div class="flex gap-1">
+        <FileUploadDialog/>
+
         <div @click="store.removeAllCards">
           <Button
             v-if="Object.values(store.loadedSpells).length > 0"
@@ -60,6 +62,7 @@ import { DownloadIcon, TrashIcon } from 'lucide-vue-next';
 import { toast } from 'vue-sonner';
 import Multiselect from 'vue-multiselect';
 import type { IndexSpell } from './types/Spell';
+import FileUploadDialog from './components/FileUploadDialog.vue';
 
 const store = useSpellsStore();
 

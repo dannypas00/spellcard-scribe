@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <div
-      class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 rounded-xl bg-blue-700 p-2"
+      class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 rounded-xl bg-blue-700 p-3"
       :id="`spell-card-${props.spell.index}`"
     >
       <span

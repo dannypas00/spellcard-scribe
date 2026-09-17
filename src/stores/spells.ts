@@ -87,6 +87,12 @@ export const useSpellsStore = defineStore(
       loadedSpells.value = {};
     }
 
+    async function loadFromFile(file: File): Promise<void> {
+      // TODO: Read CSV
+      const text = await file.text();
+      console.log(text.length);
+    }
+
     return {
       allSpells,
       loadedSpells,
@@ -94,6 +100,7 @@ export const useSpellsStore = defineStore(
       downloadCard,
       removeCard,
       removeAllCards,
+      loadFromFile,
     };
   },
   {
