@@ -44,7 +44,6 @@
         :ref="`cards-${spell.index}`"
         :key="spell.index"
         :spell
-        :rounded
       />
     </div>
   </div>
@@ -63,10 +62,10 @@ import Multiselect from 'vue-multiselect';
 import type { IndexSpell } from './types/Spell';
 import FileUploadDialog from './components/FileUploadDialog.vue';
 import { createPdf } from '@/utils/pdfgenerator';
-import { ref } from 'vue';
+import { useSettingsStore } from './stores/settings';
 
 const store = useSpellsStore();
-const rounded = ref(false);
+const settings = useSettingsStore();
 
 async function searchSpell(spell: IndexSpell) {
   await store.loadSpell(spell.index);
@@ -84,7 +83,7 @@ async function downloadAllCards() {
     }
   }
 
-  createPdf(cards);
+  createPdf(cards, settings.cropLines);
 
   toast.success('Finished downloading all cards');
 }

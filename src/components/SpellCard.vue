@@ -2,12 +2,12 @@
   <div class="relative">
     <div
       class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 bg-blue-700 p-3"
-      :class="{ 'rounded-xl': rounded }"
+      :class="{ 'rounded-xl': settings.cardRounding }"
       :id="`spell-card-${props.spell.index}`"
     >
       <span
         class="w-full rounded-t-lg rounded-b-xs bg-white text-center text-xl font-black text-blue-700"
-        :class="rounded ? 'rounded-t-lg' : 'rounded-t-xs'"
+        :class="settings.contentRounding ? 'rounded-t-lg' : 'rounded-t-xs'"
       >
         {{ spell.name }}
       </span>
@@ -52,7 +52,7 @@
 
       <p
         class="flex grow flex-col gap-2 overflow-hidden rounded-t-xs bg-white p-2 text-xs"
-        :class="rounded ? 'rounded-b-lg' : 'rounded-b-xs'"
+        :class="settings.contentRounding ? 'rounded-b-lg' : 'rounded-b-xs'"
       >
         <template v-for="line in spell.description" :key="line">{{ line }}<br /></template>
       </p>
@@ -83,6 +83,7 @@
 import Button from './ui/button/Button.vue';
 import { DownloadIcon, TrashIcon } from 'lucide-vue-next';
 import { useSpellsStore } from '@/stores/spells';
+import { useSettingsStore } from '@/stores/settings';
 
 export type SpellCardData = {
   index: string;
@@ -100,8 +101,8 @@ export type SpellCardData = {
 
 const props = defineProps<{
   spell: SpellCardData;
-  rounded: boolean;
 }>();
 
 const store = useSpellsStore();
+const settings = useSettingsStore();
 </script>
