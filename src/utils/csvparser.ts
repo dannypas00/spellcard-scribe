@@ -2,7 +2,6 @@ import type { SpellCardData } from '@/components/SpellCard.vue';
 import _ from 'lodash';
 
 export function rowToSpellData(row: Array<string>): SpellCardData {
-  console.log(row);
   const [
     level,
     name,
