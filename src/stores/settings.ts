@@ -8,12 +8,14 @@ export const useSettingsStore = defineStore(
     const cardRounding = ref(false);
     const contentRounding = ref(false);
     const cropLines = ref(true);
+    const includeBack = ref(false);
     const cardColor = ref(CardColor.Red);
 
     return {
       cardRounding,
       contentRounding,
       cropLines,
+      includeBack,
       cardColor,
     };
   },

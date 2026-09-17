@@ -1,16 +1,19 @@
 <template>
   <div class="container mx-auto my-24">
-    <div class="mb-6 flex w-full items-center justify-between">
+    <div class="mb-6 flex w-full flex-wrap items-center justify-between gap-4 px-4">
       <Multiselect
+        :close-on-select="false"
         :options="Object.values(store.allSpells)"
         track-by="index"
         label="name"
         multiple
         class="max-w-sm"
+        :limit="3"
+        :model-value="Object.values(store.loadedSpells)"
         @select="store.selectSpell"
       />
 
-      <div class="flex gap-1">
+      <div class="flex flex-wrap gap-2">
         <SettingsDialog />
 
         <FileUploadDialog />
@@ -40,13 +43,15 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-4 gap-4">
-      <SpellCard
+    <div class="-mx-12 flex flex-row flex-wrap justify-center gap-4">
+      <div
+        class="flex flex-row flex-wrap justify-center gap-1 md:flex-nowrap"
         v-for="spell in store.loadedSpells"
-        :ref="`cards-${spell.index}`"
         :key="spell.index"
-        :spell
-      />
+      >
+        <SpellCard :spell side="front" />
+        <SpellCard v-if="settings.includeBack" :spell side="back" />
+      </div>
     </div>
   </div>
 

@@ -25,7 +25,7 @@ async function createImagesPage(pdfDoc: PDFDocument, cardImages: string[], cropL
   const pxPerMm = page.getWidth() / a4Width;
   const cardWidth = pxPerMm * cardWidthMm;
   const cardHeight = pxPerMm * cardHeightMm;
-  const gap = 0;
+  const gap = 1;
 
   let artBox = page.getArtBox();
   const artBoxWidth = cardWidth * 3 + gap * 2;
@@ -74,22 +74,22 @@ function drawCropLines(page: PDFPage, cardWidth: number, cardHeight: number, gap
   const rightEnd = mediaBox.x + mediaBox.width;
 
   for (let i = 0; i < 4; i++) {
-    const xPos = artBox.x + (cardWidth + gap) * i;
+    const xPos = artBox.x + (cardWidth + gap) * i - gap / 2;
     page.drawLine({
       start: { x: xPos, y: topEnd },
       end: { x: xPos, y: bottomEnd },
       thickness: 1,
       color: rgb(0, 0, 0),
-      opacity: 1,
+      opacity: 0.5,
     });
 
-    const yPos = artBox.y + (cardHeight + gap) * i;
+    const yPos = artBox.y + (cardHeight + gap) * i - gap / 2;
     page.drawLine({
       start: { x: leftEnd, y: yPos },
       end: { x: rightEnd, y: yPos },
       thickness: 1,
       color: rgb(0, 0, 0),
-      opacity: 1,
+      opacity: 0.5,
     });
   }
 }

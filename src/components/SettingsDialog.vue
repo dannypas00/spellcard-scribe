@@ -46,6 +46,18 @@
           </span>
         </Label>
 
+        <Label>
+          <Switch v-model="settings.includeBack" />
+          <span>
+            Include card backs
+            <br />
+            <span class="text-primary/70">
+              These will print on a separate sheet that will need to be glued to the back of the
+              card fronts sheet
+            </span>
+          </span>
+        </Label>
+
         <Multiselect :options="CardColorOptions" v-model="settings.cardColor">
           <template #option="{ option }">
             <div class="inline-block h-3 w-4.5 rounded-xs" :class="colorClass(option).bg" />
