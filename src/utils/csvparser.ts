@@ -1,10 +1,5 @@
 import type { SpellCardData } from '@/components/SpellCard.vue';
-import papaparse from 'papaparse';
 import _ from 'lodash';
-
-export async function splitCsv(file: File): Promise<string[]> {
-  return papaparse.parse(file, {});
-}
 
 export function rowToSpellData(row: Array<string>): SpellCardData {
   console.log(row);

@@ -8,7 +8,7 @@ import download from 'downloadjs';
 import type { SpellCardData } from '@/components/SpellCard.vue';
 import _ from 'lodash';
 import papaparse from 'papaparse';
-import { rowToSpellData, splitCsv } from '@/utils/csvparser';
+import { rowToSpellData } from '@/utils/csvparser';
 
 const apiBaseUrl = 'https://www.dnd5eapi.co/api/2014';
 
