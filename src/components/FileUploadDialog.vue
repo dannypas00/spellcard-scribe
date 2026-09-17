@@ -107,14 +107,16 @@ const files: ComputedRef<File[]> = computed(() => {
 });
 
 async function submit() {
+  if (clearExisting.value) {
+    store.removeAllCards();
+  }
+
   const promises = files.value.map(
     (file) =>
       new Promise(async (resolve) => {
         resolve(await store.loadFromFile(file));
       }),
   );
-
-  console.log(promises);
 
   loading.value = true;
   await Promise.all(promises);

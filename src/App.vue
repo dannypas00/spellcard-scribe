@@ -11,7 +11,7 @@
       />
 
       <div class="flex gap-1">
-        <FileUploadDialog/>
+        <FileUploadDialog />
 
         <div @click="store.removeAllCards">
           <Button
@@ -61,7 +61,7 @@ import { Toaster } from './components/ui/sonner';
 import { DownloadIcon, TrashIcon } from 'lucide-vue-next';
 import { toast } from 'vue-sonner';
 import Multiselect from 'vue-multiselect';
-import type { IndexSpell } from './types/Spell';
+import type { IndexSpell, Spell } from './types/Spell';
 import FileUploadDialog from './components/FileUploadDialog.vue';
 
 const store = useSpellsStore();

@@ -1,10 +1,14 @@
 import { defineStore } from 'pinia';
 import { useFetch } from '@vueuse/core';
 import type { IndexSpell, Spell } from '@/types/Spell';
-import { onMounted, ref, type Ref, type ShallowRef } from 'vue';
+import { onMounted, ref, type Ref } from 'vue';
 import { toast } from 'vue-sonner';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
+import type { SpellCardData } from '@/components/SpellCard.vue';
+import _ from 'lodash';
+import papaparse from 'papaparse';
+import { rowToSpellData, splitCsv } from '@/utils/csvparser';
 
 const apiBaseUrl = 'https://www.dnd5eapi.co/api/2014';
 
@@ -29,7 +33,26 @@ export const useSpellsStore = defineStore(
       init();
     });
 
-    const loadedSpells: Ref<Record<string, Spell>> = ref({});
+    function spellToSpellData(spell: Spell): SpellCardData {
+      return {
+        index: spell.index,
+        name: spell.name,
+        level: spell.level,
+        classification:
+          spell.level === 0
+            ? `${spell.school.name} cantrip`
+            : `Level ${spell.level} ${spell.school.name}`,
+        casting_time: spell.casting_time,
+        range: spell.range,
+        components: spell.components.join(', '),
+        duration: spell.duration,
+        material: spell.material,
+        description: spell.desc,
+        class_list: _.map(spell.classes, 'name').join(', '),
+      };
+    }
+
+    const loadedSpells: Ref<Record<string, SpellCardData>> = ref({});
 
     async function loadSpell(index: string) {
       // We already know this spell
@@ -59,7 +82,7 @@ export const useSpellsStore = defineStore(
 
       const spell = spellResponse.data.value as Spell;
 
-      loadedSpells.value[index] = spell;
+      loadedSpells.value[index] = spellToSpellData(spell);
 
       toast.success(`Spell ${spell.name} loaded!`);
     }
@@ -88,9 +111,17 @@ export const useSpellsStore = defineStore(
     }
 
     async function loadFromFile(file: File): Promise<void> {
-      // TODO: Read CSV
-      const text = await file.text();
-      console.log(text.length);
+      papaparse.parse(file, {
+        skipEmptyLines: true,
+        step: function (results) {
+          if (!Array.isArray(results.data) || results.data.length < 9) {
+            return;
+          }
+
+          const spell = rowToSpellData(results.data as string[]);
+          loadedSpells.value[spell.index] = spell;
+        },
+      });
     }
 
     return {
