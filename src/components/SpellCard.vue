@@ -4,7 +4,9 @@
       class="ratio-2.5-3.5 flex h-134 w-96 flex-col gap-6 p-3"
       :class="[{ 'rounded-xl': settings.cardRounding }, color.bg]"
       :id="
-        side === 'front' ? `spell-card-${props.spell.index}` : `spe--card-${props.spell.index}-back`
+        side === 'front'
+          ? `spell-card-${props.spell.index}`
+          : `spell-card-${props.spell.index}-back`
       "
     >
       <template v-if="side === 'front'">
@@ -15,8 +17,8 @@
           {{ spell.name }}
         </span>
 
-        <span class="-my-6 h-4.5 w-full text-center text-xs text-white">
-          {{ spell.classification }}
+        <span class="-my-6 h-4.5 w-full text-center text-xs font-semibold text-white">
+          {{ spell.classification }} {{ spell.level > 0 ? 'spell' : '' }}
         </span>
 
         <div
@@ -49,7 +51,7 @@
           </p>
         </div>
 
-        <span class="-my-6 h-4.5 w-full text-xs text-white">
+        <span class="-my-6 h-4.5 w-full text-xs font-semibold text-white">
           {{ spell.material }}
         </span>
 
@@ -60,7 +62,7 @@
           <template v-for="line in spell.description" :key="line">{{ line }}<br /></template>
         </p>
 
-        <span class="text-md -mt-6 -mb-2 p-1 text-white">
+        <span class="-mt-6 -mb-2 p-1 text-sm font-bold text-white">
           {{ spell.class_list }}
         </span>
       </template>

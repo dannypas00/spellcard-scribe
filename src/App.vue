@@ -76,15 +76,23 @@ const settings = useSettingsStore();
 
 async function downloadAllCards() {
   const cards: string[] = [];
+  const backs: string[] | null = settings.includeBack ? [] : null;
 
   for (const key in store.loadedSpells) {
-    const card = await store.getPng(key);
-    if (card) {
-      cards.push(card);
+    const card = await store.getPng(key, false);
+
+    if (!card) break;
+
+    cards.push(card);
+
+    if (Array.isArray(backs)) {
+      const back = await store.getPng(key, true);
+
+      if (back) backs.push(back);
     }
   }
 
-  createPdf(cards, settings.cropLines);
+  createPdf(cards, settings.cropLines, backs);
 
   toast.success('Finished downloading printable PDF');
 }

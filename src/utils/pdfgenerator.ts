@@ -2,12 +2,31 @@ import _ from 'lodash';
 import { PDFDocument, PDFPage, PageSizes, PrintScaling, rgb } from 'pdf-lib';
 import download from 'downloadjs';
 
-export async function createPdf(cardImages: string[], cropLines: boolean) {
+export async function createPdf(
+  cardImages: string[],
+  cropLines: boolean,
+  cardBacks: string[] | null,
+) {
   const pdfDoc = await PDFDocument.create({});
   pdfDoc.catalog.getOrCreateViewerPreferences().setPrintScaling(PrintScaling.None);
 
-  for (const images of _.chunk(cardImages, 9)) {
-    await createImagesPage(pdfDoc, images, cropLines);
+  const chunkedImages: string[][] = _.chunk(cardImages, 9);
+  const chunkedBacks: string[][] = _.chunk(cardBacks ?? [], 9);
+
+  for (let i = 0; i < chunkedImages.length; i++) {
+    // Create fronts page
+    await createImagesPage(pdfDoc, chunkedImages[i] as string[], cropLines);
+
+    if (chunkedBacks[i]) {
+      // Reverse order in rows (not in columns)
+      const backs = _(chunkedBacks[i])
+        .chunk(3)
+        .map((chunk) => chunk.reverse())
+        .flatten()
+        .value();
+
+      await createImagesPage(pdfDoc, backs, cropLines);
+    }
   }
 
   const blob = await pdfDoc.save();
@@ -78,7 +97,7 @@ function drawCropLines(page: PDFPage, cardWidth: number, cardHeight: number, gap
     page.drawLine({
       start: { x: xPos, y: topEnd },
       end: { x: xPos, y: bottomEnd },
-      thickness: 1,
+      thickness: 3,
       color: rgb(0, 0, 0),
       opacity: 0.5,
     });
@@ -89,7 +108,7 @@ function drawCropLines(page: PDFPage, cardWidth: number, cardHeight: number, gap
       end: { x: rightEnd, y: yPos },
       thickness: 1,
       color: rgb(0, 0, 0),
-      opacity: 0.5,
+      opacity: 1,
     });
   }
 }

@@ -19,8 +19,8 @@ export const useSpellsStore = defineStore(
       loadedSpells.value[spell.index] = spell;
     }
 
-    async function getPng(index: string): Promise<string | null> {
-      const element = document.getElementById(`spell-card-${index}`);
+    async function getPng(index: string, back: boolean): Promise<string | null> {
+      const element = document.getElementById(back ? `spell-card-${index}-back` : `spell-card-${index}`);
       if (!element) {
         return null;
       }
@@ -29,7 +29,7 @@ export const useSpellsStore = defineStore(
     }
 
     async function downloadCard(index: string, showToast: boolean = true) {
-      const png = await getPng(index);
+      const png = await getPng(index, false);
       if (!png) {
         toast.error(`Failed to find card element for "${index}"`);
         return;
