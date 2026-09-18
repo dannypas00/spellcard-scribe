@@ -20,7 +20,9 @@ export const useSpellsStore = defineStore(
     }
 
     async function getPng(index: string, back: boolean): Promise<string | null> {
-      const element = document.getElementById(back ? `spell-card-${index}-back` : `spell-card-${index}`);
+      const element = document.getElementById(
+        back ? `spell-card-${index}-back` : `spell-card-${index}`,
+      );
       if (!element) {
         return null;
       }
@@ -65,10 +67,11 @@ export const useSpellsStore = defineStore(
             return;
           }
 
-          let existing = (allSpells.value[spell.index]!.class_list ?? '').split(', ');
+          const existing = (allSpells.value[spell.index]!.class_list ?? '').split(', ');
           existing.push(spell.class_list);
+          spell.class_list = existing.sort().join(', ');
 
-          allSpells.value[spell.index]!.class_list = existing.sort().join(', ');
+          allSpells.value[spell.index] = spell;
         },
       });
     }
