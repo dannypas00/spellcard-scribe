@@ -22,7 +22,7 @@
         </span>
 
         <div
-          class="grid grid-cols-2 grid-rows-2 gap-1 *:rounded-xs *:bg-white *:px-0.5 *:py-1 *:pt-1 *:text-center *:leading-4 *:text-nowrap"
+          class="grid grid-cols-2 grid-rows-2 gap-1 *:truncate *:overflow-clip *:rounded-xs *:bg-white *:px-0.5 *:py-1 *:pt-1 *:text-center *:leading-4 *:text-nowrap"
         >
           <p>
             <span class="font-bold tracking-wide" :class="color.text">CASTING TIME</span>
