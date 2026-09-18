@@ -17,7 +17,11 @@ export function rowToSpellData(row: Array<string>): SpellCardData {
   return {
     index: _.snakeCase(name),
     material: (description as string).match(/^\((.*?)\)/u)?.[1] ?? null,
-    description: (description as string).replace(/^(\(.*?\))/u, '').split('<br>'),
+    // Split on br tags and delete all other tags from text
+    description: (description as string)
+      .replace(/^(\(.*?\))/u, '')
+      .split('<br>')
+      .map((line) => line.replace(/<\/?[^>]+>/gi, '')),
     name: name as string,
     level: Number(level ?? 0),
     classification: classification as string,
