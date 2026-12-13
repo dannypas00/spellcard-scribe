@@ -18,12 +18,13 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
-    "@lucide/vue": "^1.47.0",
+    "@lucide/vue": "^1.91.0",
     "@tailwindcss/vite": "^4.1.18",
     "@vueuse/core": "^14.4.0",
     "@vueuse/head": "^2.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cn": "^0.5.2",
     "downloadjs": "^1.4.7",
     "html-to-image": "^1.11.13",
     "lodash": "^4.17.21",

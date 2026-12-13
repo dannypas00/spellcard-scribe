@@ -1,7 +1,11 @@
 <template>
   <div class="container mx-auto mt-8 mb-24">
     <header class="mb-6 flex items-center justify-between px-4">
-      <h1 class="inline text-3xl font-bold">Spellscribe</h1>
+      <span>
+        <h1 class="-mb-1 text-3xl font-bold">Spellscribe</h1>
+        <small class="text-neutral-600">By dannypas00</small>
+      </span>
+
       <a
         href="https://github.com/dannypas00/spellcard-scribe"
         class="w-blue-800 ml-4"
@@ -13,7 +17,7 @@
           role="img"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
-          class="inline w-4 align-baseline"
+          class="mr-0.5 inline w-4 align-baseline"
         >
           <title>GitHub</title>
           <path
@@ -42,24 +46,15 @@
 
         <FileUploadDialog />
 
-        <div @click="store.removeAllCards">
-          <Button
-            v-if="Object.values(store.loadedSpells).length > 0"
-            variant="destructive"
-            class="cursor-pointer"
-            title="Download card as PNG"
-          >
+        <div v-if="Object.values(store.loadedSpells).length > 0" @click="store.removeAllCards">
+          <Button variant="destructive" class="cursor-pointer" title="Download card as PNG">
             <TrashIcon />
             Clear selection
           </Button>
         </div>
 
-        <div @click="startDownload">
-          <Button
-            v-if="Object.values(store.loadedSpells).length > 0"
-            class="cursor-pointer"
-            title="Download cards as PDF"
-          >
+        <div v-if="Object.values(store.loadedSpells).length > 0" @click="startDownload">
+          <Button class="cursor-pointer" title="Download cards as PDF">
             <PrinterIcon />
             Download printable PDF
           </Button>
@@ -67,7 +62,10 @@
       </div>
     </div>
 
-    <div class="-mx-12 flex flex-row flex-wrap justify-center gap-4">
+    <div
+      class="-mx-12 flex flex-row flex-wrap justify-center gap-4"
+      v-if="store.loadedSpells.length"
+    >
       <div
         class="flex flex-row flex-wrap justify-center gap-1 md:flex-nowrap"
         v-for="spell in store.loadedSpells"
@@ -77,6 +75,15 @@
         <SpellCard v-if="settings.includeBack" :spell side="back" />
       </div>
     </div>
+
+    <Empty v-else class="mx-4 border border-solid">
+      <EmptyHeader>
+        <EmptyTitle>No spells selected yet</EmptyTitle>
+      </EmptyHeader>
+      <EmptyDescription>
+        Use the drop down in the top left to select which spells to print.
+      </EmptyDescription>
+    </Empty>
   </div>
 
   <Dialog v-model:open="loading">
@@ -100,7 +107,6 @@ import SpellCard from './components/SpellCard.vue';
 import Button from './components/ui/button/Button.vue';
 import { useSpellsStore } from './stores/spells';
 import { Toaster } from './components/ui/sonner';
-import { toast } from 'vue-sonner';
 import Multiselect from 'vue-multiselect';
 import FileUploadDialog from './components/FileUploadDialog.vue';
 import { createPdf } from '@/utils/pdfgenerator';
@@ -110,7 +116,7 @@ import { LoaderCircleIcon, PrinterIcon, TrashIcon } from '@lucide/vue';
 import { ref } from 'vue';
 import { Dialog, DialogOverlay } from './components/ui/dialog';
 import { DialogPortal } from 'reka-ui';
-import { start } from 'repl';
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty';
 
 const store = useSpellsStore();
 const settings = useSettingsStore();
