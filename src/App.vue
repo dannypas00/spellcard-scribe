@@ -64,7 +64,7 @@
 
     <div
       class="-mx-12 flex flex-row flex-wrap justify-center gap-4"
-      v-if="store.loadedSpells.length"
+      v-if="Object.values(store.loadedSpells).length > 0"
     >
       <div
         class="flex flex-row flex-wrap justify-center gap-1 md:flex-nowrap"
