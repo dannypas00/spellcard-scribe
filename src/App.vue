@@ -54,20 +54,10 @@
         </div>
 
         <DownloadMenu v-if="hasSpells" />
-
-        <div v-if="Object.values(store.loadedSpells).length > 0" @click="startDownload">
-          <Button class="cursor-pointer" title="Download cards as PDF">
-            <PrinterIcon />
-            Download printable PDF
-          </Button>
-        </div>
       </div>
     </div>
 
-    <div
-      class="-mx-12 flex flex-row flex-wrap justify-center gap-4"
-      v-if="hasSpells"
-    >
+    <div class="-mx-12 flex flex-row flex-wrap justify-center gap-4" v-if="hasSpells">
       <div
         class="flex flex-row flex-wrap justify-center gap-1 md:flex-nowrap"
         v-for="spell in store.loadedSpells"
@@ -100,8 +90,8 @@ import Multiselect from 'vue-multiselect';
 import FileUploadDialog from './components/FileUploadDialog.vue';
 import { useSettingsStore } from './stores/settings';
 import SettingsDialog from './components/SettingsDialog.vue';
-import { PrinterIcon, TrashIcon } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { TrashIcon } from '@lucide/vue';
+import { computed } from 'vue';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty';
 import DownloadMenu from './components/DownloadMenu.vue';
 
