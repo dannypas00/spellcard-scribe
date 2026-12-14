@@ -32,8 +32,8 @@
           <code>
             level, name, spell_type, action, range, components, duration, description, class.
           </code>
-          These can be exported from <a href="https://hardcodex.ru">hardcodex.ru</a> under download
-          > spellbook csv.
+          Download an example CSV file containing all cantrips and first level spells of the SRD
+          <a class="text-neutral-700 underline" href="/example_spells.csv">here</a>.
         </DialogDescription>
       </DialogHeader>
 
