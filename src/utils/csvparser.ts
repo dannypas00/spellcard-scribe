@@ -32,3 +32,17 @@ export function rowToSpellData(row: Array<string>): SpellCardData {
     class_list: class_list?.replace(/\s*\(.*?\)/g, '') as string,
   };
 }
+
+export function spellDataToRow(spell: SpellCardData): Array<string> {
+  return [
+    spell.level,
+    spell.name,
+    spell.classification,
+    spell.casting_time,
+    spell.range,
+    spell.components,
+    spell.duration,
+    spell.description,
+    spell.class_list,
+  ].map(String);
+}

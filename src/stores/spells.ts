@@ -23,6 +23,7 @@ export const useSpellsStore = defineStore(
       const element = document.getElementById(
         back ? `spell-card-${index}-back` : `spell-card-${index}`,
       );
+
       if (!element) {
         return null;
       }

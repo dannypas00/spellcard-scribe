@@ -6,7 +6,7 @@
       </DropdownMenuTrigger>
       <DropdownMenuContent class="*:cursor-pointer" align="start">
         <DropdownMenuItem @click="downloadPdf"><PrinterIcon /> Printable PDF</DropdownMenuItem>
-        <DropdownMenuItem><FileIcon /> Importable CSV</DropdownMenuItem>
+        <DropdownMenuItem @click="downloadCsv"><FileIcon /> Importable CSV</DropdownMenuItem>
         <DropdownMenuItem @click="downloadPngs"><ImageIcon /> Separate PNGs</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -31,6 +31,8 @@ import { useSettingsStore } from '@/stores/settings';
 import { createPdf } from '@/utils/pdfgenerator';
 import Zip from 'jszip';
 import download from 'downloadjs';
+import { spellDataToRow } from '@/utils/csvparser';
+import papaparse from 'papaparse';
 
 const store = useSpellsStore();
 const settings = useSettingsStore();
@@ -66,6 +68,16 @@ async function downloadPdf() {
   loading.value = true;
   const { cards, backs } = await gatherCardPngs();
   await createPdf(Object.values(cards), settings.cropLines, backs ? Object.values(backs) : null);
+  loading.value = false;
+}
+
+async function downloadCsv() {
+  loading.value = true;
+
+  const rows = Object.values(store.loadedSpells).map(spellDataToRow);
+  const csv = papaparse.unparse(rows, { quotes: true, delimiter: ';' });
+  download(csv, 'spellcards.csv');
+
   loading.value = false;
 }
 
