@@ -4,7 +4,6 @@ import { toast } from 'vue-sonner';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
 import type { SpellCardData } from '@/components/SpellCard.vue';
-import _ from 'lodash';
 import papaparse from 'papaparse';
 import { rowToSpellData } from '@/utils/csvparser';
 
