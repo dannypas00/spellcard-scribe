@@ -7,7 +7,7 @@
       <DropdownMenuContent class="*:cursor-pointer" align="start">
         <DropdownMenuItem @click="downloadPdf"><PrinterIcon /> Printable PDF</DropdownMenuItem>
         <DropdownMenuItem><FileIcon /> Importable CSV</DropdownMenuItem>
-        <DropdownMenuItem><ImageIcon /> Separate PNGs</DropdownMenuItem>
+        <DropdownMenuItem @click="downloadPngs"><ImageIcon /> Separate PNGs</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
 
@@ -29,6 +29,8 @@ import { ref } from 'vue';
 import { useSpellsStore } from '@/stores/spells';
 import { useSettingsStore } from '@/stores/settings';
 import { createPdf } from '@/utils/pdfgenerator';
+import Zip from 'jszip';
+import download from 'downloadjs';
 
 const store = useSpellsStore();
 const settings = useSettingsStore();
@@ -70,6 +72,27 @@ async function downloadPdf() {
 async function downloadPngs() {
   loading.value = true;
   const { cards, backs } = await gatherCardPngs();
+
+  const zip = new Zip();
+
+  for (const key in cards) {
+    if (!Object.hasOwn(cards, key)) continue;
+
+    const png: Blob = await (await fetch(cards[key]!)).blob();
+
+    zip.file(`${key}_front.png`, png);
+  }
+
+  for (const key in backs) {
+    if (!Object.hasOwn(backs, key)) continue;
+
+    const png: Blob = await (await fetch(backs[key]!)).blob();
+
+    zip.file(`${key}_back.png`, png);
+  }
+
+  download(await zip.generateAsync({ type: 'blob' }), 'spellcards.zip');
+
   loading.value = false;
 }
 </script>
