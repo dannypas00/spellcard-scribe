@@ -1,0 +1,75 @@
+<template>
+  <div>
+    <DropdownMenu>
+      <DropdownMenuTrigger as-child>
+        <Button class="cursor-pointer"><DownloadIcon /> Download</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent class="*:cursor-pointer" align="start">
+        <DropdownMenuItem @click="downloadPdf"><PrinterIcon /> Printable PDF</DropdownMenuItem>
+        <DropdownMenuItem><FileIcon /> Importable CSV</DropdownMenuItem>
+        <DropdownMenuItem><ImageIcon /> Separate PNGs</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    <LoadingDialog v-model="loading" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { DownloadIcon, FileIcon, ImageIcon, PrinterIcon } from 'lucide-vue-next';
+import { Button } from './ui/button';
+import LoadingDialog from './LoadingDialog.vue';
+import { ref } from 'vue';
+import { useSpellsStore } from '@/stores/spells';
+import { useSettingsStore } from '@/stores/settings';
+import { createPdf } from '@/utils/pdfgenerator';
+
+const store = useSpellsStore();
+const settings = useSettingsStore();
+const loading = ref(false);
+
+async function gatherCardPngs(): Promise<{
+  cards: Record<string, string>;
+  backs: Record<string, string> | null;
+}> {
+  const cards: Record<string, string> = {};
+  const backs: Record<string, string> | null = settings.includeBack ? {} : null;
+
+  for (const key in store.loadedSpells) {
+    const card = await store.getPng(key, false);
+
+    if (!card) break;
+
+    cards[key] = card;
+
+    if (backs) {
+      const back = await store.getPng(key, true);
+
+      if (back) {
+        backs[key] = back;
+      }
+    }
+  }
+
+  return { cards, backs };
+}
+
+async function downloadPdf() {
+  loading.value = true;
+  const { cards, backs } = await gatherCardPngs();
+  await createPdf(Object.values(cards), settings.cropLines, backs ? Object.values(backs) : null);
+  loading.value = false;
+}
+
+async function downloadPngs() {
+  loading.value = true;
+  const { cards, backs } = await gatherCardPngs();
+  loading.value = false;
+}
+</script>
